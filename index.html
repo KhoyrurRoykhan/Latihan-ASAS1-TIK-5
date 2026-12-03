@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Belajar Excel Kelas 5</title>
+<style>
+:root{--biru:#107c41;--hijau:#15803d;--merah:#dc2626;--kuning:#fbbf24;--ungu:#7c3aed;--teks:#052e16;--latar:#f1faf4}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Trebuchet MS","Segoe UI",sans-serif;background:var(--latar);color:var(--teks);font-size:18px;line-height:1.5}
+header{background:linear-gradient(120deg,#107c41,#1d4ed8);color:#fff;padding:14px 16px;text-align:center}
+header h1{margin:0;font-size:clamp(20px,4.5vw,32px)}
+header p{margin:2px 0 0;font-size:15px}
+nav{position:sticky;top:0;z-index:5;background:#fff;display:flex;gap:8px;overflow-x:auto;padding:10px;box-shadow:0 2px 8px #0002}
+nav button{white-space:nowrap;flex:1 0 auto}
+main{max-width:900px;margin:auto;padding:16px}
+button{font:inherit;font-weight:bold;border:2px solid #bbf7d0;background:#fff;color:var(--teks);border-radius:12px;padding:9px 15px;cursor:pointer;min-height:46px}
+button:hover:not(:disabled){border-color:var(--biru)}
+button:disabled{cursor:default;opacity:.6}
+button.utama,button.aktif{background:var(--biru);border-color:var(--biru);color:#fff}
+input{font:inherit;border:2px solid #86efac;border-radius:10px;padding:8px 10px;max-width:100%}
+input[type=number]{width:105px;text-align:center}
+input[type=range]{width:100%;padding:0}
+.kartu{background:#fff;border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 3px 12px #1e3a8a1a}
+h2,h3{margin:0 0 8px;line-height:1.25}
+.baris{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.tengah{justify-content:center;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.menu{text-align:left;padding:16px}
+.menu span{display:block;font-size:34px}
+.menu small{display:block;font-weight:normal}
+.besar{font-size:clamp(26px,7vw,40px);font-weight:bold;text-align:center;margin:8px 0}
+.info{background:#fef9c3;border-left:6px solid var(--kuning);border-radius:10px;padding:10px 14px;margin:10px 0}
+.umpan{min-height:28px;font-weight:bold;margin:8px 0}
+.benar-t{color:var(--hijau)}.salah-t{color:var(--merah)}
+.blok-wadah{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.kolom{border:2px dashed #86efac;border-radius:12px;padding:8px}
+.isi{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-content:flex-start;min-height:96px;margin:8px 0}
+.ratus{width:40px;height:40px;background:repeating-linear-gradient(#0000 0 3px,#fff8 3px 4px),repeating-linear-gradient(90deg,#2563eb 0 3px,#bfdbfe 3px 4px)}
+.puluh{width:6px;height:40px;background:repeating-linear-gradient(#16a34a 0 3px,#bbf7d0 3px 4px)}
+.satu{width:11px;height:11px;background:var(--kuning);border-radius:2px}
+.pm button{min-width:46px}
+table.susun{margin:10px auto;border-collapse:collapse;font-size:30px;font-weight:bold;text-align:center}
+table.susun td,table.susun th{min-width:62px;padding:2px 8px}
+table.susun th{font-size:14px}
+table.susun tr.garis td{border-top:4px solid var(--teks)}
+.kecil{font-size:17px;color:var(--ungu)}
+.array{display:flex;flex-direction:column;gap:6px;align-items:center;margin:12px 0;overflow-x:auto}
+.array div{display:flex;gap:6px}
+.titik{width:22px;height:22px;border-radius:50%;background:var(--ungu);flex:none}
+.piring{border:3px solid #f59e0b;background:#fffbeb;border-radius:16px;padding:8px;min-width:100px;min-height:90px;text-align:center;font-size:22px;max-width:190px}
+.opsi{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:12px}
+.opsi button{text-align:left}
+.opsi button.pilih{background:#dcfce7;border-color:var(--biru)}
+.opsi button.ok{background:#dcfce7;border-color:var(--hijau);opacity:1}
+.opsi button.no{background:#fee2e2;border-color:var(--merah);opacity:1}
+.nomor{display:flex;flex-wrap:wrap;gap:6px}
+.nomor button{min-width:46px;padding:6px}
+.nomor button.isi-j{background:#dcfce7}
+.nomor button.sekarang{background:var(--biru);color:#fff}
+.progres{height:12px;background:#dcfce7;border-radius:9px;overflow:hidden}
+.progres div{height:100%;background:var(--hijau);transition:width .3s}
+.skor{font-size:72px;font-weight:bold;text-align:center;color:var(--biru);line-height:1.1}
+.tabel-wadah{overflow-x:auto}
+table.hasil{width:100%;border-collapse:collapse;font-size:16px}
+table.hasil td,table.hasil th{border:1px solid #cbd5e1;padding:6px 8px;text-align:left}
+@media print{nav,header p,.tanpa-cetak{display:none!important}body{background:#fff;font-size:13px}.kartu{box-shadow:none}header{color:#000;background:none}}
+svg.gbr,canvas{display:block;width:100%;max-width:520px;margin:10px auto;background:#fff;border:2px solid #86efac;border-radius:14px}
+canvas{touch-action:none;cursor:crosshair}
+.warna{width:90px;height:90px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 2px #94a3b8;display:flex;align-items:center;justify-content:center;font-size:28px}
+.pilw{min-width:100px}.bulat{display:inline-block;width:22px;height:22px;border-radius:50%;vertical-align:middle;margin-right:6px}
+.contoh{height:70px;border-radius:10px;border:1px solid #94a3b8;margin-bottom:6px}
+input[type=text]{width:260px}
+.ribbon{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#f3f4f6;border:1px solid #d1d5db;border-radius:10px 10px 0 0;padding:6px;font-size:14px}
+.ribbon button.tb,.ribbon select{min-height:34px;padding:2px 8px;font-size:14px;border-radius:8px}.ribbon select{border:2px solid #86efac;background:#fff;font:inherit;font-size:14px}
+.grp{display:inline-flex;gap:3px;align-items:center;flex-wrap:wrap}
+button.sw{min-width:24px;min-height:24px;width:24px;height:24px;padding:0;border-radius:6px;border:2px solid #9ca3af}
+.fbrow{display:flex;gap:4px;align-items:center;background:#fff;border:1px solid #d1d5db;border-top:0;padding:4px}
+.nbx{width:64px;text-align:center;padding:4px;font-size:15px}.fbx{flex:1;min-width:0;padding:4px;font-size:15px}.fx{font-style:italic;color:#107c41;font-weight:bold}
+.xlw{overflow-x:auto;border:1px solid #d1d5db;border-top:0;background:#fff;max-width:100%;outline:none}
+table.xl{border-collapse:collapse;table-layout:fixed;font-size:14px;user-select:none;-webkit-user-select:none;touch-action:none}
+table.xl td{overflow:hidden;white-space:nowrap;text-overflow:clip;padding:0 4px;cursor:cell}
+table.xl th{background:#e5e7eb;border:1px solid #cbd5e1;font-weight:600;font-size:13px;position:relative;padding:0}
+table.xl th.on{background:#bbf7d0;color:#052e16}
+table.xl td.sel{box-shadow:inset 0 0 0 100px rgba(16,124,65,.16)}
+table.xl td.act{outline:2px solid #107c41;outline-offset:-2px}
+i.rz{position:absolute;right:-5px;top:0;bottom:0;width:11px;cursor:col-resize;z-index:2}
+i.rz:hover{background:#107c4155}
+.ced{width:100%;height:100%;border:0;outline:2px solid #107c41;font:inherit;padding:0 2px;box-sizing:border-box;border-radius:0}
+.kecil2{font-size:14px;color:#047857;min-height:6px}
+ul.cek{list-style:none;padding-left:0;margin:6px 0}ul.cek li{padding:2px 0}ul.cek li.ok{color:#15803d;font-weight:bold}
+.mock{max-width:420px;margin:10px auto;border:2px solid #9ca3af;border-radius:10px;overflow:hidden;background:#fff}
+.mk{display:block;width:100%;border-radius:0;border:1px solid #d1d5db;background:#fff;min-height:40px;font-size:15px;text-align:center}
+.mk.hl{outline:3px solid #f59e0b;outline-offset:-3px;background:#fef9c3}
+table.mini{border-collapse:collapse;margin:auto}table.mini td,table.mini th{border:1px solid #cbd5e1;padding:2px 10px;font-size:14px}table.mini th{background:#e5e7eb}table.mini td.a{outline:2px solid #107c41;outline-offset:-2px}
+</style>
+</head>
+<body>
+<header>
+  <h1>📗 Belajar Excel Kelas 5</h1>
+  <p>SDS Harapan Sejahtera • Persiapan ASAS 1 • Tahun Ajaran 2026/2027</p>
+</header>
+<nav id="nav"></nav>
+<main id="app"></main>
+
+<script>
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const acak = (a,b) => Math.floor(Math.random()*(b-a+1))+a;
+const kocok = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=acak(0,i);[a[i],a[j]]=[a[j],a[i]];} return a; };
+const aman = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- Suara ---------- */
+let suara = true, audio;
+function bunyi(benar){
+  if(!suara) return;
+  try{
+    audio = audio || new (window.AudioContext||window.webkitAudioContext)();
+    (benar?[523,659,784]:[220,180]).forEach((f,i)=>{
+      const o=audio.createOscillator(), g=audio.createGain(), t=audio.currentTime+i*0.12;
+      o.frequency.value=f; g.gain.setValueAtTime(0.12,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.15);
+      o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t+0.16);
+    });
+  }catch(e){}
+}
+function umpan(el, benar, teks){
+  el.className='umpan '+(benar?'benar-t':'salah-t');
+  el.textContent=(benar?'✅ ':'❌ ')+teks; bunyi(benar);
+}
+/* ---------- Navigasi ---------- */
+const HALAMAN=[['beranda','🏠 Beranda'],['excel','📗 Mengenal Excel'],['sel','🔲 Sel & Alamat'],['data','✏️ Data'],['simpan','💾 Simpan'],['ukuran','↔️ Ukuran'],['format','🎨 Format'],['game','🎮 Game'],['soal','📝 Soal ASAS']];
+function buka(id){
+ $('#nav').innerHTML=HALAMAN.map(([k,t])=>`<button class="${k===id?'aktif':''}" onclick="buka('${k}')">${t}</button>`).join('');
+ RENDER[id](); window.scrollTo(0,0);
+}
+function beranda(){
+ const m=[['excel','📗','Mengenal Excel','Fungsi, workbook, worksheet, dan bagian-bagiannya'],['sel','🔲','Baris, Kolom, Sel','Alamat sel dan range'],['data','✏️','Mengubah & Menghapus Data','Klik dua kali, F2, Formula Bar, Delete'],['simpan','💾','Menyimpan File','Save, Save As, Open, dan nama file'],['ukuran','↔️','Lebar Kolom & Tinggi Baris','AutoFit dan Row Height'],['format','🎨','Format Tabel','Teks, rata, Merge, border, warna, angka'],['game','🎮','Game Kumpul Bintang','10 tantangan acak'],['soal','📝','Soal ASAS 1','20 pilihan ganda dan 5 isian']];
+ app.innerHTML=`<div class="kartu"><h2>Halo, Jagoan Excel! 👋</h2><p>Di sini ada <b>Excel mini</b> yang bisa kamu klik, ketik, dan format. Selesaikan misinya, mainkan game, lalu kerjakan soal.</p><button onclick="suara=!suara;this.textContent=suara?'🔊 Suara nyala':'🔇 Suara mati'">${suara?'🔊 Suara nyala':'🔇 Suara mati'}</button></div>
+ <div class="grid">${m.map(x=>`<button class="menu" onclick="buka('${x[0]}')"><span>${x[1]}</span>${x[2]}<small>${x[3]}</small></button>`).join('')}</div>`;
+}
+let MINI={};
+function mini(id,daftar){ MINI[id]=daftar; return daftar.map((q,i)=>`<div class="kolom" style="margin-bottom:10px"><b>${q[0]}</b><div class="baris">${kocok(q[1]).map(o=>`<button onclick="cekMini('${id}',${i},this)">${o}</button>`).join('')}</div><div class="umpan" id="${id}${i}"></div></div>`).join(''); }
+function cekMini(id,i,b){const ok=b.textContent===MINI[id][i][2];umpan($('#'+id+i),ok,ok?'Benar!':'Belum tepat, coba lagi.');}
+/* Sortir: tekan kategori yang tepat untuk setiap benda */
+let SRT={};
+function sortir(id,kat,item){
+ SRT[id]={kat,item:kocok(item),i:0,b:0};gambarSortir(id);
+}
+function gambarSortir(id){
+ const s=SRT[id],el=$('#'+id);
+ if(s.i>=s.item.length){el.innerHTML=`<div class="besar">${s.b}/${s.item.length} ${s.b===s.item.length?'🏆':'👏'}</div><div class="baris tengah"><button class="utama" onclick="sortir('${id}',SRT['${id}'].kat,SRT['${id}'].item)">Main lagi</button></div>`;return;}
+ const [n,k]=s.item[s.i];
+ el.innerHTML=`<div class="besar">${n}</div><div class="baris tengah">${s.kat.map(c=>`<button onclick="jwbSortir('${id}','${c}')">${c}</button>`).join('')}</div><div class="umpan tengah" id="${id}u"></div><p class="tengah">Benda ${s.i+1} dari ${s.item.length}</p>`;
+}
+function jwbSortir(id,c){
+ const s=SRT[id],[n,k]=s.item[s.i];
+ if(c!==k) return umpan($('#'+id+'u'),false,'Belum tepat, coba kategori lain.');
+ s.b++;s.i++;bunyi(true);gambarSortir(id);
+}
+function urutan(id,judul,langkah,awal){ /* tekan tahap sesuai urutan */
+ const st={l:langkah,n:0,acak:kocok(langkah.map((_,i)=>i))};if(st.acak.join()===langkah.map((_,i)=>i).join())st.acak.reverse();
+ window['U_'+id]=st;gambarUrut(id,judul);
+}
+function gambarUrut(id,judul){
+ const st=window['U_'+id];
+ $('#'+id).innerHTML=`<h3>${judul}</h3><p>Tekan tahapnya dari yang paling awal.</p><div class="baris tengah" style="font-size:22px">${st.l.slice(0,st.n).map(t=>`<b class="benar-t">${t}</b> →`).join(' ')}</div>
+ <div class="baris tengah">${st.acak.filter(i=>i>=st.n).map(i=>`<button onclick="pilihUrut2('${id}','${judul}',${i})">${st.l[i]}</button>`).join('')}</div><div class="umpan tengah" id="${id}u">${st.n===st.l.length?'✅ Urutannya benar semua! 🎉':''}</div>`;
+}
+function pilihUrut2(id,j,i){const st=window['U_'+id];if(i!==st.n){umpan($('#'+id+'u'),false,'Bukan tahap itu dahulu.');return;}st.n++;bunyi(true);gambarUrut(id,j);}
+
+/* ================= Excel mini ================= */
+const SH={};
+const kol=c=>String.fromCharCode(65+c);
+const alamat=(r,c)=>kol(c)+(r+1);
+const PX_K=7.6, PX_B=1.6;
+const serial=(y,m,d)=>Math.round((Date.UTC(y,m-1,d)-Date.UTC(1899,11,30))/864e5);
+function tglFmt(v){const d=new Date(Date.UTC(1899,11,30)+v*864e5),p=n=>String(n).padStart(2,'0');return p(d.getUTCDate())+'/'+p(d.getUTCMonth()+1)+'/'+d.getUTCFullYear();}
+const angkaStr=n=>String(Math.round(n*100)/100).replace('.',',');
+function tampil(S,r,c){
+ const x=S.cell[alamat(r,c)];if(!x||x.v===undefined||x.v==='')return '';const v=x.v;
+ if(typeof v==='number'){
+  if(x.nf==='pct')return angkaStr(v*100)+'%';
+  if(x.nf==='cur')return 'Rp'+v.toLocaleString('id-ID');
+  if(x.nf==='num')return v.toLocaleString('id-ID');
+  if(x.nf==='date')return tglFmt(v);
+  return angkaStr(v);
+ }
+ return String(v);
+}
+const perluLebar=(S,r,c)=>{const x=S.cell[alamat(r,c)]||{};return Math.ceil(tampil(S,r,c).length*(x.b?9.4:8.4)+12);};
+const norm=s=>({r1:Math.min(s.r1,s.r2),r2:Math.max(s.r1,s.r2),c1:Math.min(s.c1,s.c2),c2:Math.max(s.c1,s.c2)});
+const ambil=(S,r,c)=>S.cell[alamat(r,c)]||(S.cell[alamat(r,c)]={});
+function sisi(S,r,c,s){
+ const g=(rr,cc,k)=>{const x=S.cell[alamat(rr,cc)];return x&&x.bd&&x.bd[k]||0;};
+ const o={t:[r-1,c,'b'],b:[r+1,c,'t'],l:[r,c-1,'r'],r:[r,c+1,'l']}[s];
+ return Math.max(g(r,c,s),(o[0]>=0&&o[1]>=0)?g(o[0],o[1],o[2]):0);
+}
+function semuaSel(S,fn){const n=norm(S.sel);for(let r=n.r1;r<=n.r2;r++)for(let c=n.c1;c<=n.c2;c++)fn(ambil(S,r,c),r,c);}
+const HEXF=['#fde047','#93c5fd','#86efac','#fca5a5','#1e3a8a'], HEXT=['#000000','#dc2626','#2563eb','#16a34a','#ffffff'];
+function toolbarHTML(id,t){
+ const k={
+  bold:`<button class="tb" aria-label="Bold" onclick="aksi('${id}','b')"><b>B</b></button>`,
+  italic:`<button class="tb" aria-label="Italic" onclick="aksi('${id}','i')"><i>I</i></button>`,
+  underline:`<button class="tb" aria-label="Underline" onclick="aksi('${id}','u')"><u>U</u></button>`,
+  fc:`<span class="grp">Font Color <b style="color:#dc2626">A</b> ${HEXT.map(h=>`<button class="sw" aria-label="Font Color ${h}" style="background:${h}" onclick="aksi('${id}','fc','${h}')"></button>`).join('')}</span>`,
+  fill:`<span class="grp">Fill Color 🪣 ${HEXF.map(h=>`<button class="sw" aria-label="Fill Color ${h}" style="background:${h}" onclick="aksi('${id}','fill','${h}')"></button>`).join('')}<button class="tb" onclick="aksi('${id}','fill','')">No Fill</button></span>`,
+  align:`<span class="grp">Align <button class="tb" aria-label="Align Left" onclick="aksi('${id}','al','left')">⬅</button><button class="tb" aria-label="Align Center" onclick="aksi('${id}','al','center')">↔</button><button class="tb" aria-label="Align Right" onclick="aksi('${id}','al','right')">➡</button></span>`,
+  merge:`<button class="tb" onclick="aksi('${id}','merge')">Merge &amp; Center</button>`,
+  border:`<select aria-label="Borders" onchange="aksi('${id}','border',this.value);this.selectedIndex=0"><option value="" selected disabled>Borders ▾</option><option value="all">All Borders</option><option value="out">Outside Borders</option><option value="thick">Thick Outside Borders</option><option value="bottom">Bottom Border</option><option value="none">No Border</option></select>`,
+  nf:`<select aria-label="Number Format" onchange="aksi('${id}','nf',this.value);this.selectedIndex=0"><option value="" selected disabled>Number ▾</option><option value="gen">General</option><option value="num">Number</option><option value="cur">Currency (Rp)</option><option value="date">Date</option><option value="pct">Percentage</option></select>`,
+  autofit:`<button class="tb" onclick="aksi('${id}','autofit')">↔ AutoFit kolom</button>`,
+  size:`<span class="grp">Column Width <input type="number" id="${id}-kw" min="1" max="60" style="width:60px"><button class="tb" onclick="aksi('${id}','colw')">OK</button></span><span class="grp">Row Height <input type="number" id="${id}-rh" min="5" max="80" style="width:60px"><button class="tb" onclick="aksi('${id}','rowh')">OK</button></span>`
+ };
+ return t.map(x=>k[x]).join('');
+}
+function buatSheet(id,cfg){
+ const S={id,cfg,rows:cfg.rows,cols:cfg.cols,cell:{},w:[...cfg.w],h:Array(cfg.rows).fill(24),sel:{r1:0,c1:0,r2:0,c2:0},merge:[],edit:null,tap:{},selesai:false};
+ Object.entries(cfg.data||{}).forEach(([k,v])=>S.cell[k]={v});
+ SH[id]=S;
+ $('#'+id).innerHTML=`<div class="ribbon">${toolbarHTML(id,cfg.tools||[])}</div>
+ <div class="fbrow"><input class="nbx" id="${id}-nb" aria-label="Name Box" value="A1" autocomplete="off"><span class="fx">fx</span><input class="fbx" id="${id}-fb" aria-label="Formula Bar" ${cfg.editable?'':'readonly'} autocomplete="off"></div>
+ <div class="xlw" id="${id}-w" tabindex="0"></div><div id="${id}-ket" class="kecil2"></div><div id="${id}-ck"></div>`;
+ const w=$('#'+id+'-w');
+ const cari=e=>{const el=document.elementFromPoint(e.clientX,e.clientY);return el&&el.closest?el.closest('td[data-r]'):null;};
+ w.addEventListener('pointerdown',e=>{
+  if(S.edit&&e.target.closest('.ced'))return;
+  if(S.edit)akhirEdit(id,true);
+  const rz=e.target.closest('.rz');
+  if(rz){const c=+rz.dataset.rz,now=Date.now();
+   if(S.tap['rz'+c]&&now-S.tap['rz'+c]<450){S.tap['rz'+c]=0;aksiKolom(id,c);return;}
+   S.tap['rz'+c]=now;S.rs={c,x:e.clientX,w:S.w[c]};w.setPointerCapture(e.pointerId);e.preventDefault();return;}
+  const ch=e.target.closest('[data-ch]');if(ch){const c=+ch.dataset.ch;S.sel={r1:0,c1:c,r2:S.rows-1,c2:c};gambarSheet(id);aksiSel(id);return;}
+  const rh=e.target.closest('[data-rh]');if(rh){const r=+rh.dataset.rh;S.sel={r1:r,c1:0,r2:r,c2:S.cols-1};gambarSheet(id);aksiSel(id);return;}
+  const td=e.target.closest('td[data-r]');if(!td)return;
+  const r=+td.dataset.r,c=+td.dataset.c,now=Date.now(),kk=r+','+c;
+  if(cfg.editable&&S.tap[kk]&&now-S.tap[kk]<450&&S.sel.r1===r&&S.sel.c1===c){S.tap[kk]=0;mulaiEdit(id,r,c);e.preventDefault();return;}
+  S.tap[kk]=now;
+  const m=S.merge.find(z=>r>=z.r1&&r<=z.r2&&c>=z.c1&&c<=z.c2);
+  S.sel=m?{r1:m.r1,c1:m.c1,r2:m.r1,c2:m.c1}:{r1:r,c1:c,r2:r,c2:c};S.drag=true;gambarSheet(id);
+ });
+ w.addEventListener('pointermove',e=>{
+  if(S.rs){const nw=Math.max(24,Math.round(S.rs.w+e.clientX-S.rs.x));if(nw!==S.w[S.rs.c]){S.w[S.rs.c]=nw;gambarSheet(id);}return;}
+  if(!S.drag)return;const td=cari(e);if(!td)return;
+  const r=+td.dataset.r,c=+td.dataset.c;if(r!==S.sel.r2||c!==S.sel.c2){S.sel.r2=r;S.sel.c2=c;gambarSheet(id);}
+ });
+ const lepas=()=>{if(S.rs){S.rs=null;gambarSheet(id);cek(id);}if(S.drag){S.drag=false;aksiSel(id);}};
+ w.addEventListener('pointerup',lepas);w.addEventListener('pointercancel',lepas);
+ w.addEventListener('keydown',e=>{
+  if(S.edit)return;
+  if(e.key==='F2'&&cfg.editable){e.preventDefault();mulaiEdit(id,S.sel.r1,S.sel.c1);}
+  else if((e.key==='Delete'||e.key==='Backspace')&&cfg.editable){e.preventDefault();hapusSel(id);}
+ });
+ const fb=$('#'+id+'-fb');
+ fb.addEventListener('keydown',e=>{if(e.key==='Enter'&&cfg.editable){simpanNilai(id,S.sel.r1,S.sel.c1,fb.value);gambarSheet(id);cek(id);}});
+ fb.addEventListener('change',()=>{if(cfg.editable){simpanNilai(id,S.sel.r1,S.sel.c1,fb.value);gambarSheet(id);cek(id);}});
+ $('#'+id+'-nb').addEventListener('keydown',e=>{
+  if(e.key!=='Enter')return;const m=/^([A-Za-z])(\d+)$/.exec(e.target.value.trim());
+  const c=m?m[1].toUpperCase().charCodeAt(0)-65:-1,r=m?+m[2]-1:-1;
+  if(c>=0&&c<S.cols&&r>=0&&r<S.rows){S.sel={r1:r,c1:c,r2:r,c2:c};gambarSheet(id);aksiSel(id);$('#'+id+'-ket').textContent='Name Box hanya berpindah ke sel. Isi sel tidak berubah.';}
+  else $('#'+id+'-ket').textContent='Alamat tidak ada. Contoh yang benar: B3';
+ });
+ gambarSheet(id);cek(id);return S;
+}
+function aksiSel(id){const S=SH[id];cek(id);S.cfg.onSelect&&S.cfg.onSelect(S);}
+function gambarSheet(id){
+ const S=SH[id],w=$('#'+id+'-w'),n=norm(S.sel),top={},skip=new Set();
+ S.merge.forEach(m=>{top[m.r1+','+m.c1]=m;for(let r=m.r1;r<=m.r2;r++)for(let c=m.c1;c<=m.c2;c++)if(r!==m.r1||c!==m.c1)skip.add(r+','+c);});
+ const sx=S.w.reduce((a,b)=>a+b,0)+34;
+ let h=`<table class="xl" style="width:${sx}px"><colgroup><col style="width:34px">${S.w.map(v=>`<col style="width:${v}px">`).join('')}</colgroup><tr><th class="cor"></th>${S.w.map((v,c)=>`<th data-ch="${c}" class="${c>=n.c1&&c<=n.c2?'on':''}">${kol(c)}<i class="rz" data-rz="${c}"></i></th>`).join('')}</tr>`;
+ const bs=v=>v?`${v===2?4:2}px solid #111`:'1px solid #d1d5db';
+ for(let r=0;r<S.rows;r++){
+  h+=`<tr style="height:${S.h[r]}px"><th data-rh="${r}" class="${r>=n.r1&&r<=n.r2?'on':''}">${r+1}</th>`;
+  for(let c=0;c<S.cols;c++){
+   if(skip.has(r+','+c))continue;const m=top[r+','+c],r2=m?m.r2:r,c2=m?m.c2:c,x=S.cell[alamat(r,c)]||{};
+   const t=tampil(S,r,c),isN=typeof x.v==='number',al=x.al||(isN?'right':'left');
+   const lebar=S.w.slice(c,c2+1).reduce((a,b)=>a+b,0);
+   const txt=(isN&&t.length*(x.b?9.4:8.4)+10>lebar)?'#####':t;
+   const inR=!(r2<n.r1||r>n.r2||c2<n.c1||c>n.c2),act=(r===n.r1&&c===n.c1)||(m&&m.r1<=n.r1&&m.r2>=n.r1&&m.c1<=n.c1&&m.c2>=n.c1);
+   const st=`text-align:${al};${x.b?'font-weight:700;':''}${x.i?'font-style:italic;':''}${x.u?'text-decoration:underline;':''}${x.fill?`background:${x.fill};`:''}${x.fc?`color:${x.fc};`:''}border-top:${bs(sisi(S,r,c,'t'))};border-left:${bs(sisi(S,r,c,'l'))};border-right:${bs(sisi(S,r2,c2,'r'))};border-bottom:${bs(sisi(S,r2,c,'b'))};`;
+   h+=`<td data-r="${r}" data-c="${c}" ${m?`colspan="${c2-c+1}" rowspan="${r2-r+1}"`:''} class="${inR?'sel ':''}${act?'act':''}" style="${st}">${aman(txt)}</td>`;
+  }
+  h+='</tr>';
+ }
+ w.innerHTML=h+'</table>';
+ const a=S.cell[alamat(n.r1,n.c1)]||{};
+ if(!S.edit){$('#'+id+'-fb').value=a.v===undefined?'':a.v;}
+ $('#'+id+'-nb').value=alamat(n.r1,n.c1);
+ const kw=$('#'+id+'-kw'),rh=$('#'+id+'-rh');if(kw)kw.placeholder=(S.w[n.c1]/PX_K).toFixed(1).replace('.',',');if(rh)rh.placeholder=(S.h[n.r1]/PX_B).toFixed(0);
+ if(S.edit){const inp=w.querySelector('.ced');if(inp)inp.focus();}
+}
+function mulaiEdit(id,r,c){
+ const S=SH[id];S.edit={r,c};const td=$(`#${id}-w td[data-r="${r}"][data-c="${c}"]`);if(!td)return;
+ const a=S.cell[alamat(r,c)];td.innerHTML=`<input class="ced" value="${aman(a&&a.v!==undefined?a.v:'')}">`;
+ const inp=td.querySelector('input');inp.focus();inp.select();
+ inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();akhirEdit(id,true,true);}else if(e.key==='Escape'){akhirEdit(id,false);}});
+ inp.addEventListener('blur',()=>{if(S.edit)akhirEdit(id,true);});
+}
+function akhirEdit(id,simpan,turun){
+ const S=SH[id];if(!S.edit)return;const {r,c}=S.edit,inp=$(`#${id}-w .ced`),v=inp?inp.value:'';S.edit=null;
+ if(simpan)simpanNilai(id,r,c,v);
+ if(turun&&r+1<S.rows)S.sel={r1:r+1,c1:c,r2:r+1,c2:c};
+ gambarSheet(id);cek(id);$('#'+id+'-w').focus();
+}
+function simpanNilai(id,r,c,v){
+ const S=SH[id],x=ambil(S,r,c),t=String(v).trim();
+ if(t==='')delete x.v;else x.v=/^-?\d+([.,]\d+)?$/.test(t)?Number(t.replace(',','.')):v;
+}
+function hapusSel(id){const S=SH[id];semuaSel(S,x=>{delete x.v;});gambarSheet(id);cek(id);$('#'+id+'-ket').textContent='Isi sel dihapus, tetapi selnya tetap ada.';}
+function aksiKolom(id,c){const S=SH[id];S.sel={r1:0,c1:c,r2:S.rows-1,c2:c};autofit(id);}
+function autofit(id){
+ const S=SH[id],n=norm(S.sel);
+ for(let c=n.c1;c<=n.c2;c++){let mx=28;for(let r=0;r<S.rows;r++){if(S.merge.some(m=>m.r1<=r&&m.r2>=r&&m.c1<=c&&m.c2>=c&&m.c2>m.c1))continue;mx=Math.max(mx,perluLebar(S,r,c));}S.w[c]=mx;}
+ gambarSheet(id);cek(id);$('#'+id+'-ket').textContent='AutoFit: lebar kolom menyesuaikan isi terpanjang.';
+}
+function aksi(id,nm,arg){
+ const S=SH[id],n=norm(S.sel);$('#'+id+'-ket').textContent='';
+ if(nm==='b'||nm==='i'||nm==='u'){let all=true;semuaSel(S,x=>{if(!x[nm])all=false;});semuaSel(S,x=>{x[nm]=!all;});}
+ else if(nm==='fc')semuaSel(S,x=>{x.fc=arg;});
+ else if(nm==='fill')semuaSel(S,x=>{x.fill=arg||undefined;});
+ else if(nm==='al')semuaSel(S,x=>{x.al=arg;});
+ else if(nm==='nf')semuaSel(S,x=>{x.nf=arg==='gen'?undefined:arg;});
+ else if(nm==='merge'){
+  if(n.r1!==n.r2||n.c1!==n.c2){
+   S.merge=S.merge.filter(m=>m.r2<n.r1||m.r1>n.r2||m.c2<n.c1||m.c1>n.c2);
+   S.merge.push({...n});
+   semuaSel(S,(x,r,c)=>{if(r!==n.r1||c!==n.c1)delete x.v;});
+  }
+  ambil(S,n.r1,n.c1).al='center';S.sel={r1:n.r1,c1:n.c1,r2:n.r1,c2:n.c1};
+ }
+ else if(nm==='border'){
+  semuaSel(S,(x,r,c)=>{
+   x.bd=x.bd||{};
+   if(arg==='none'){x.bd={};return;}
+   if(arg==='all'){x.bd={t:1,b:1,l:1,r:1};return;}
+   const v=arg==='thick'?2:1;
+   if(arg==='bottom'){if(r===n.r2)x.bd.b=v;return;}
+   if(r===n.r1)x.bd.t=v;if(r===n.r2)x.bd.b=v;if(c===n.c1)x.bd.l=v;if(c===n.c2)x.bd.r=v;
+  });
+ }
+ else if(nm==='autofit'){autofit(id);return;}
+ else if(nm==='colw'){const v=parseFloat(($('#'+id+'-kw').value||'').replace(',','.'));if(!(v>0))return;for(let c=n.c1;c<=n.c2;c++)S.w[c]=Math.round(v*PX_K);$('#'+id+'-kw').value='';}
+ else if(nm==='rowh'){const v=parseFloat(($('#'+id+'-rh').value||'').replace(',','.'));if(!(v>0))return;for(let r=n.r1;r<=n.r2;r++)S.h[r]=Math.round(v*PX_B);$('#'+id+'-rh').value='';}
+ gambarSheet(id);cek(id);
+}
+function cek(id){
+ const S=SH[id];if(!S.cfg.check)return;const hs=S.cfg.check(S),el=$('#'+id+'-ck');
+ el.innerHTML=`<div class="info"><b>🎯 Misi:</b> ${S.cfg.misi}<ul class="cek">${hs.map(x=>`<li class="${x[1]?'ok':''}">${x[1]?'✅':'⬜'} ${x[0]}</li>`).join('')}</ul>${hs.every(x=>x[1])?'<b class="benar-t">🎉 Misi selesai! Hebat!</b>':''}</div>`;
+ if(hs.every(x=>x[1])){if(!S.selesai){S.selesai=true;bunyi(true);}}else S.selesai=false;
+}
+/* Pembantu pemeriksa */
+const hurufC=(S,r,c)=>S.cell[alamat(r,c)]||{};
+const rentang=(r1,c1,r2,c2,f)=>{for(let r=r1;r<=r2;r++)for(let c=c1;c<=c2;c++)if(!f(r,c))return false;return true;};
+const gelap=h=>{if(!h||h[0]!=='#')return false;const n=parseInt(h.slice(1),16);return (0.299*(n>>16)+0.587*((n>>8)&255)+0.114*(n&255))/255<0.5;};
+const adaMerge=(S,r1,c1,r2,c2)=>S.merge.some(m=>m.r1===r1&&m.c1===c1&&m.r2===r2&&m.c2===c2);
+/* ---------- Mengenal Excel ---------- */
+const BAGIAN=[['title','Workbook (nama file)','Satu file Excel disebut workbook. Namanya tampil di bagian atas, misalnya Buku1.'],['ribbon','Ribbon','Deretan menu dan tombol perintah di bagian atas (Home, Insert, Page Layout, Formulas, Data).'],['namebox','Name Box','Kotak di sebelah kiri Formula Bar yang menunjukkan alamat sel aktif.'],['fbar','Formula Bar','Kotak panjang di atas worksheet yang menampilkan isi atau rumus sel aktif, juga dapat dipakai untuk mengubah isi sel.'],['sheet','Worksheet','Satu lembar kerja berisi kolom, baris, dan sel.'],['tab','Sheet Tab','Tab di bagian bawah untuk berpindah antar worksheet (Sheet1, Sheet2, ...).']];
+let modeEx='belajar',targetEx=null;
+function excel(){
+ app.innerHTML=`<div class="kartu"><h2>📗 Apa itu Microsoft Excel?</h2><p><b>Microsoft Excel</b> adalah program <b>spreadsheet</b> (lembar kerja elektronik) untuk mengolah data angka, membuat tabel, menghitung, dan menyajikan data dalam bentuk grafik.</p>
+ <div class="grid"><div class="info"><b>📝 Word</b><br>menulis paragraf, surat, dan karangan</div><div class="info"><b>📊 Excel</b><br>data yang tersusun dalam kolom dan baris</div></div>
+ <p>Contoh pemakaian Excel: nilai ulangan, tabungan mingguan, tinggi dan berat badan, daftar hadir, jadwal piket.</p><h3>Word atau Excel?</h3><div id="s1"></div></div>
+ <div class="kartu"><h2>🔍 Bagian-Bagian Excel</h2>
+ <div class="baris"><button id="mB" class="aktif" onclick="modeEx='belajar';targetEx=null;exMode()">📖 Belajar</button><button id="mT" onclick="modeEx='tantang';exTarget()">🎯 Tantangan</button></div>
+ <div class="info" id="exInfo">Tekan salah satu bagian pada gambar Excel di bawah.</div>
+ <div class="mock"><button class="mk" id="b-title" style="background:#107c41;color:#fff" onclick="bagian('title')">📗 Buku1 - Excel</button>
+ <button class="mk" id="b-ribbon" onclick="bagian('ribbon')">Home &nbsp; Insert &nbsp; Page Layout &nbsp; Formulas &nbsp; Data</button>
+ <div class="baris" style="gap:4px;flex-wrap:nowrap;margin:4px 0"><button class="mk" id="b-namebox" style="width:70px" onclick="bagian('namebox')">B2</button><button class="mk" id="b-fbar" style="flex:1;text-align:left" onclick="bagian('fbar')"><i>fx</i> &nbsp;Budi</button></div>
+ <button class="mk" id="b-sheet" style="padding:4px" onclick="bagian('sheet')"><table class="mini"><tr><th></th><th>A</th><th>B</th><th>C</th></tr><tr><th>1</th><td>No</td><td>Nama</td><td>Nilai</td></tr><tr><th>2</th><td>1</td><td class="a">Budi</td><td>90</td></tr><tr><th>3</th><td>2</td><td>Cici</td><td>85</td></tr></table></button>
+ <button class="mk" id="b-tab" style="background:#e5e7eb" onclick="bagian('tab')">◀ ▶ &nbsp; <b style="background:#fff;padding:0 6px">Sheet1</b> &nbsp; Sheet2 &nbsp; ＋</button></div></div>
+ <div class="kartu"><h2>📚 Workbook dan Worksheet</h2><div class="info"><b>Workbook</b> = satu file Excel, dapat berisi <b>banyak worksheet</b>.<br><b>Worksheet</b> = satu lembar kerja berisi kolom, baris, dan sel.</div>${mini('wb',[['Hubungan workbook dan worksheet adalah ...',['Satu workbook dapat berisi banyak worksheet','Satu worksheet berisi banyak workbook','Workbook sama dengan sel'],'Satu workbook dapat berisi banyak worksheet'],['Untuk berpindah antar worksheet kita memakai ...',['Sheet Tab','Name Box','Formula Bar'],'Sheet Tab']])}</div>`;
+ sortir('s1',['Word','Excel'],[['✉️ Menulis surat','Word'],['🧮 Daftar nilai ulangan','Excel'],['📖 Menulis karangan','Word'],['🐷 Tabungan mingguan','Excel'],['📏 Tinggi dan berat badan','Excel'],['📜 Menulis paragraf cerita','Word']]);
+ modeEx='belajar';targetEx=null;
+}
+function exMode(){$('#mB').className=modeEx==='belajar'?'aktif':'';$('#mT').className=modeEx==='tantang'?'aktif':'';if(modeEx==='belajar')$('#exInfo').innerHTML='Tekan salah satu bagian pada gambar Excel di bawah.';}
+function exTarget(){const o=BAGIAN.filter(b=>b[0]!==targetEx);targetEx=o[acak(0,o.length-1)][0];exMode();$('#exInfo').innerHTML=`🎯 Tekan bagian: <b>${BAGIAN.find(b=>b[0]===targetEx)[1]}</b>`;}
+function bagian(k){
+ const b=BAGIAN.find(x=>x[0]===k);
+ if(modeEx==='tantang'&&targetEx){
+  if(k===targetEx){bunyi(true);$('#exInfo').innerHTML=`✅ Benar! <b>${b[1]}</b>: ${b[2]}<br><button class="utama" onclick="exTarget()">Tantangan berikutnya ▶</button>`;}
+  else{bunyi(false);$('#exInfo').innerHTML=`❌ Itu <b>${b[1]}</b>. Coba bagian lain. <br>🎯 Cari: <b>${BAGIAN.find(x=>x[0]===targetEx)[1]}</b>`;}
+  return;
+ }
+ document.querySelectorAll('.mk').forEach(e=>e.classList.remove('hl'));$('#b-'+k).classList.add('hl');
+ $('#exInfo').innerHTML=`<b>${b[1]}</b>: ${b[2]}`;
+}
+
+/* ---------- Sel & Alamat ---------- */
+let selTan,selSkor=0;
+function sel(){
+ app.innerHTML=`<div class="kartu"><h2>🔲 Baris, Kolom, dan Sel</h2>
+ <div class="grid"><div class="info"><b>Kolom</b> ditandai huruf A, B, C, ... tersusun <b>tegak</b>.</div><div class="info"><b>Baris</b> ditandai angka 1, 2, 3, ... tersusun <b>mendatar</b>.</div></div>
+ <div class="info"><b>Sel</b> adalah pertemuan satu baris dan satu kolom. <b>Alamat sel</b> = huruf kolom + angka baris. Contoh: <b>D10</b> = kolom D, baris 10.<br><b>Range</b> = kumpulan sel, contoh <b>B2:D4</b>.</div>
+ <p>Klik sel untuk memilih satu sel. Klik nomor baris atau huruf kolom untuk memilih satu baris atau kolom penuh. Klik, tahan, lalu geser untuk memilih range. Kamu juga bisa mengetik alamat di <b>Name Box</b> lalu tekan Enter.</p></div>
+ <div class="kartu"><h2>🎯 Tantangan Alamat Sel</h2><div class="besar" id="selSoal"></div><div id="selUm" class="umpan tengah"></div>
+ <div id="sh1"></div><div class="baris tengah"><button onclick="selBaru()">Soal lain ↻</button><span id="selSk"></span></div></div>`;
+ selSkor=0;
+ buatSheet('sh1',{rows:12,cols:6,w:[48,48,48,48,48,48],tools:[],onSelect:selCek});
+ selBaru();
+}
+function selBaru(){
+ const j=acak(0,2),c=acak(1,5),r=acak(1,11);
+ if(j===0)selTan={t:'cell',r,c,s:`Klik sel <b>${alamat(r,c)}</b>`};
+ else if(j===1){const r2=Math.min(11,r+acak(1,2)),c2=Math.min(5,c+acak(1,2));selTan={t:'range',r1:r,c1:c,r2:r2,c2:c2,s:`Pilih range <b>${alamat(r,c)}:${alamat(r2,c2)}</b>`};if(r2===r&&c2===c)return selBaru();}
+ else selTan={t:'cell',r,c,s:`Klik sel di perpotongan <b>kolom ${kol(c)}</b> dan <b>baris ${r+1}</b>`};
+ $('#selSoal').innerHTML=selTan.s;$('#selUm').textContent='';$('#selSk').textContent=` ⭐ ${selSkor}`;
+}
+function selCek(S){
+ if(!selTan)return;const n=norm(S.sel);let ok;
+ if(selTan.t==='cell')ok=n.r1===n.r2&&n.c1===n.c2&&n.r1===selTan.r&&n.c1===selTan.c;
+ else{if(n.r1===selTan.r1&&n.c1===selTan.c1&&n.r2===selTan.r2&&n.c2===selTan.c2)ok=true;else if(n.r1===n.r2&&n.c1===n.c2)return;else ok=false;}
+ if(ok){selSkor++;umpan($('#selUm'),true,'Benar!');setTimeout(selBaru,900);$('#selSk').textContent=` ⭐ ${selSkor}`;}
+ else if(selTan.t==='range'||(n.r1===n.r2&&n.c1===n.c2))umpan($('#selUm'),false,'Belum tepat. Coba lagi.');
+}
+
+/* ---------- Data ---------- */
+function data(){
+ app.innerHTML=`<div class="kartu"><h2>✏️ Memasukkan, Mengubah, dan Menghapus Data</h2>
+ <div class="grid"><div class="info"><b>Input</b><br>Klik sel, ketik data, tekan Enter atau Tab.</div><div class="info"><b>Edit (ubah)</b><br>Klik dua kali pada sel, atau pilih sel lalu tekan <b>F2</b>, atau ubah di <b>Formula Bar</b>.</div><div class="info"><b>Hapus</b><br>Pilih sel, lalu tekan <b>Delete</b>. Isinya kosong, <b>selnya tetap ada</b>.</div></div>
+ <p>Keunggulan Excel: data yang salah bisa diperbaiki tanpa menulis ulang semuanya. Ketik di <b>Name Box</b> hanya memindahkan pilihan sel dan tidak mengubah isi sel.</p></div>
+ <div class="kartu"><h2>🛠️ Perbaiki Datanya!</h2><div id="sh2"></div></div>
+ <div class="kartu"><h2>🎯 Cara Apa yang Benar?</h2>${mini('dt',[['Cara yang TIDAK dapat dipakai untuk mengubah isi sel adalah ...',['Mengetik di Name Box','Klik dua kali pada sel','Menekan tombol F2','Mengubah di Formula Bar'],'Mengetik di Name Box'],['Setelah sel dipilih lalu ditekan Delete, maka ...',['Isi sel kosong, selnya tetap ada','Selnya hilang','File tertutup'],'Isi sel kosong, selnya tetap ada']])}</div>`;
+ buatSheet('sh2',{rows:7,cols:3,w:[40,90,70],editable:true,tools:[],
+  data:{A1:'No',B1:'Nama',C1:'Nilai',A2:1,B2:'Budy',C2:90,A3:2,B3:'Cici',C3:80,A4:3,B4:'Dedi',C4:7,A5:4,B5:'salah',C5:99},
+  misi:'Perbaiki tabel nilai ini.',
+  check:S=>[['Klik dua kali B2, ubah <b>Budy</b> menjadi <b>Budi</b>',(S.cell.B2||{}).v==='Budi'],['Pilih C4, tekan <b>F2</b>, ubah menjadi <b>75</b>',(S.cell.C4||{}).v===75],['Pilih C3, ubah di <b>Formula Bar</b> menjadi <b>95</b>',(S.cell.C3||{}).v===95],['Pilih B5 lalu tekan <b>Delete</b> (selnya tetap ada)',(S.cell.B5||{}).v===undefined]]});
+}
+
+/* ---------- Simpan ---------- */
+function simpan(){
+ app.innerHTML=`<div class="kartu"><h2>💾 Menyimpan dan Membuka File</h2><p>Pekerjaan akan hilang jika komputer mati atau listrik padam, kecuali sudah disimpan. Biasakan menyimpan dengan <b>Ctrl + S</b>.</p>
+ <div class="grid"><div class="info"><b>Save</b><br>menyimpan perubahan pada file yang sama</div><div class="info"><b>Save As</b><br>menyimpan dengan nama, format, atau lokasi baru (salinan)</div><div class="info"><b>Open</b><br>membuka file yang sudah pernah disimpan</div></div>
+ <div id="u1"></div></div>
+ <div class="kartu"><h2>🧰 Pilih Perintah</h2>${mini('sv',[['Menyimpan file dengan nama baru memakai ...',['Save As','Open','Print','Close'],'Save As'],['Membuka file yang sudah pernah disimpan memakai ...',['Open','Save As','Close'],'Open'],['Pintasan keyboard untuk menyimpan adalah ...',['Ctrl + S','Ctrl + P','Ctrl + Z'],'Ctrl + S']])}</div>
+ <div class="kartu"><h2>🏷️ Cek Nama Filemu</h2><p>Nama file harus <b>jelas dan mudah dikenali</b>. Hindari simbol <b>/ \\ : * ? " &lt; &gt; |</b></p>
+ <div class="baris"><input type="text" id="nmf" style="width:100%;max-width:420px" value="Tugas Excel Minggu 5 - Budi" oninput="cekNama()" aria-label="Nama file"><span>.xlsx</span></div><div class="info" id="nmHasil"></div>
+ <h3>Nama file ini baik atau tidak?</h3><div id="s2"></div></div>`;
+ urutan('u1','Langkah menyimpan',['File','Save','Pilih folder','Ketik File name','Klik Save']);
+ sortir('s2',['Baik','Tidak baik'],[['aaa','Tidak baik'],['Tugas Excel Minggu 5 - Budi','Baik'],['Tugas*Excel?','Tidak baik'],['Daftar Nilai Kelas 5','Baik'],['Tugas/Excel:5','Tidak baik'],['Tabungan Kelas 5A - November','Baik']]);
+ cekNama();
+}
+function cekNama(){
+ const v=$('#nmf').value,ilegal=[...new Set(v.match(/[\\/:*?"<>|]/g)||[])];let h;
+ if(ilegal.length)h=`❌ Mengandung simbol yang tidak boleh: <b>${aman(ilegal.join(' '))}</b>`;
+ else if(v.trim().length<8||!/[a-zA-Z]{3}/.test(v))h='⚠️ Nama terlalu singkat atau kurang jelas. Tulis nama tugas, minggu, dan namamu.';
+ else h='✅ Nama file sudah jelas dan boleh dipakai.';
+ $('#nmHasil').innerHTML=h;
+}
+
+/* ---------- Ukuran ---------- */
+function ukuran(){
+ app.innerHTML=`<div class="kartu"><h2>↔️ Lebar Kolom dan Tinggi Baris</h2>
+ <div class="info"><b>Lebar kolom</b><br>1. <b>Drag</b>: geser batas kanan huruf kolom<br>2. <b>AutoFit</b>: klik <b>dua kali</b> pada batas kolom, lebar menyesuaikan isi terpanjang<br>3. <b>Menu</b>: klik kanan huruf kolom, lalu Column Width, isi angka, OK</div>
+ <div class="info"><b>Tinggi baris</b>: drag batas bawah nomor baris, atau klik kanan nomor baris lalu <b>Row Height</b>, isi angka, OK.</div>
+ <p>Jika angka terlalu lebar untuk kolomnya, Excel menampilkan <b>#####</b>. Tabel yang baik: semua tulisan terlihat penuh.</p></div>
+ <div class="kartu"><h2>🛠️ Rapikan Tabelnya!</h2><p>Coba <b>klik dua kali</b> pada garis kecil di kanan huruf kolom (pada layar sentuh: ketuk dua kali dengan cepat). Atau pilih kolom lalu tekan tombol <b>AutoFit</b>.</p><div id="sh3"></div></div>`;
+ buatSheet('sh3',{rows:5,cols:3,w:[34,58,44],tools:['autofit','size'],
+  data:{A1:'No',B1:'Nama Jajanan',C1:'Harga',A2:1,B2:'Nasi goreng',C2:12000,A3:2,B3:'Es jeruk segar',C3:5000,A4:3,B4:'Roti bakar keju',C4:8000},
+  misi:'Daftar jajan kantin ini belum rapi.',
+  check:S=>[['Kolom <b>B</b> terlihat penuh (AutoFit)',S.w[1]>=Math.max(...[0,1,2,3].map(r=>perluLebar(S,r,1)))],['Kolom <b>C</b> tidak lagi menampilkan #####',S.w[2]>=Math.max(...[0,1,2,3].map(r=>perluLebar(S,r,2)))],['Tinggi <b>baris 1</b> diatur 25 atau lebih (Row Height)',S.h[0]/PX_B>=25]]});
+}
+
+/* ---------- Format ---------- */
+let misiF=1;
+const MISI={
+1:()=>({rows:6,cols:3,w:[44,88,60],tools:['bold','italic','underline','fc','align','merge'],
+ data:{A1:'Daftar Nilai Ulangan',A2:'No',B2:'Nama',C2:'Nilai',A3:1,B3:'Ani',C3:90,A4:2,B4:'Budi',C4:85,A5:3,B5:'Cici',C5:95,A6:'Catatan: KKM 75'},
+ misi:'Format teks hanya mengubah <b>tampilan</b>, bukan isi data. Blok sel dulu, lalu pilih tombol.',
+ check:S=>[['Judul <b>A1:C1</b> digabung dan rata tengah (Merge &amp; Center)',adaMerge(S,0,0,0,2)&&hurufC(S,0,0).al==='center'],['Judul <b>A1</b> dibuat tebal (Bold)',!!hurufC(S,0,0).b],['Judul kolom <b>A2:C2</b> dibuat tebal',rentang(1,0,1,2,(r,c)=>hurufC(S,r,c).b)],['Kolom <b>No</b> (A3:A5) dan <b>Nilai</b> (C3:C5) rata tengah',rentang(2,0,4,0,(r,c)=>hurufC(S,r,c).al==='center')&&rentang(2,2,4,2,(r,c)=>hurufC(S,r,c).al==='center')],['Catatan <b>A6</b> dibuat miring (Italic)',!!hurufC(S,5,0).i]]}),
+2:()=>({rows:5,cols:3,w:[44,100,70],tools:['bold','fc','fill','merge','border'],
+ data:{A1:'Daftar Jajan Kantin',A2:'No',B2:'Jajanan',C2:'Harga',A3:1,B3:'Bakso',C3:'Rp10.000',A4:2,B4:'Es teh',C4:'Rp3.000',A5:3,B5:'Roti',C5:'Rp5.000'},
+ misi:'Rapikan tabel dengan border dan warna. Ingat: <b>blok sel dulu</b>, pakai warna secukupnya (maksimal 2-3).',
+ check:S=>{const h=[0,1,2].map(c=>hurufC(S,1,c));const fs=new Set();Object.values(S.cell).forEach(x=>{if(x.fill)fs.add(x.fill);});
+  return [['Judul <b>A1:C1</b> digabung (Merge &amp; Center)',adaMerge(S,0,0,0,2)],['Judul kolom <b>A2:C2</b> diberi <b>Fill Color</b>',h.every(x=>x.fill)],['Tulisan judul kolom terbaca (latar gelap → tulisan putih, latar terang → bukan putih)',h.every(x=>x.fill&&(gelap(x.fill)?x.fc==='#ffffff':x.fc!=='#ffffff'))],['Tabel <b>A2:C5</b> diberi <b>All Borders</b>',rentang(1,0,4,2,(r,c)=>['t','b','l','r'].every(s=>sisi(S,r,c,s)>=1))],['Tepi luar tabel A2:C5 diberi <b>Thick Outside Borders</b>',rentang(1,0,4,2,(r,c)=>(r!==1||sisi(S,r,c,'t')===2)&&(r!==4||sisi(S,r,c,'b')===2)&&(c!==0||sisi(S,r,c,'l')===2)&&(c!==2||sisi(S,r,c,'r')===2))],['Warna latar tidak lebih dari 3 jenis',fs.size>=1&&fs.size<=3]];}}),
+3:()=>({rows:5,cols:3,w:[100,86,56],tools:['nf'],
+ data:{A1:'Tanggal',B1:'Tabungan',C1:'Target',A2:serial(2026,11,4),B2:15000,C2:0.5,A3:serial(2026,11,11),B3:20000,C3:0.75,A4:serial(2026,11,18),B4:10000,C4:0.25},
+ misi:'Format angka hanya mengubah <b>tampilan</b>. Lihat Formula Bar: isi aslinya tidak berubah!',
+ check:S=>[['Kolom <b>Tanggal</b> (A2:A4) diberi format <b>Date</b>',rentang(1,0,3,0,(r,c)=>hurufC(S,r,c).nf==='date')],['Kolom <b>Tabungan</b> (B2:B4) diberi format <b>Currency (Rp)</b>',rentang(1,1,3,1,(r,c)=>hurufC(S,r,c).nf==='cur')],['Kolom <b>Target</b> (C2:C4) diberi format <b>Percentage</b>',rentang(1,2,3,2,(r,c)=>hurufC(S,r,c).nf==='pct')]]})
+};
+function format(){
+ app.innerHTML=`<div class="kartu"><h2>🎨 Format Tabel</h2><p>Semua tombol ada di tab <b>Home</b>. Aturan emas: <b>blok (pilih) sel dulu</b>, lalu beri format. Format hanya mengubah tampilan, bukan isi data.</p>
+ <div class="grid"><div class="info"><b>Teks</b><br><b>B</b> Bold = tebal (judul), <i>I</i> Italic = miring (catatan), <u>U</u> Underline = garis bawah</div><div class="info"><b>Rata &amp; Merge</b><br>Align Left, Center, Right. <b>Merge &amp; Center</b> menggabungkan sel dan menengahkan isinya (judul tabel).</div>
+ <div class="info"><b>Border &amp; Warna</b><br><b>Fill Color</b> = warna latar sel. <b>Font Color</b> = warna tulisan. Outside Borders = garis tepi luar saja.</div><div class="info"><b>Angka</b><br>Percentage: 0,5 → 50%. Currency: 15000 → Rp15.000. Date: tanggal.</div></div></div>
+ <div class="kartu"><div class="baris"><button id="ms1" onclick="mulaiMisi(1)">1. Teks &amp; Rata</button><button id="ms2" onclick="mulaiMisi(2)">2. Border &amp; Warna</button><button id="ms3" onclick="mulaiMisi(3)">3. Format Angka</button></div><div id="sh4"></div></div>
+ <div class="kartu"><h2>🎯 Format Apa yang Tepat?</h2>${mini('fm',[['Tombol untuk membuat huruf tebal adalah ...',['B','I','U','A'],'B'],['Untuk mengubah warna tulisan kita memakai ...',['Font Color','Fill Color','Merge & Center'],'Font Color'],['Border yang memberi garis hanya pada tepi luar adalah ...',['Outside Borders','All Borders','No Border'],'Outside Borders'],['Angka 0,5 dengan format Percentage tampil ...',['50%','5%','500%'],'50%'],['Angka 15000 dengan format Currency (Rp) tampil ...',['Rp15.000','15%','15 Rp'],'Rp15.000']])}</div>`;
+ mulaiMisi(misiF);
+}
+function mulaiMisi(n){misiF=n;[1,2,3].forEach(i=>$('#ms'+i).className=i===n?'aktif':'');buatSheet('sh4',MISI[n]());}
+
+/* ---------- Game ---------- */
+let g;
+const BANK=[
+['Microsoft Excel digunakan untuk ...','Mengolah data angka dalam tabel',['Menulis surat','Memutar video']],['Tab di bagian bawah untuk berpindah worksheet disebut ...','Sheet Tab',['Name Box','Ribbon']],
+['Kotak yang menunjukkan alamat sel aktif disebut ...','Name Box',['Formula Bar','Sheet Tab']],['Formula Bar berfungsi untuk ...','Menampilkan isi atau rumus sel aktif',['Menutup program','Mencetak file']],
+['Sel D10 terletak pada ...','Kolom D baris 10',['Baris D kolom 10','Kolom D kolom 10']],['Range B2:D4 berarti ...','Kumpulan sel dari B2 sampai D4',['Hanya sel B2','Hanya sel D4']],
+['Menghapus isi sel dengan Delete akan membuat ...','Isi kosong, selnya tetap ada',['Selnya hilang','File tertutup']],['Perintah menyimpan file dengan nama baru adalah ...','Save As',['Open','Close']],
+['AutoFit kolom dilakukan dengan ...','Klik dua kali pada batas kolom',['Menekan Delete','Menutup Excel']],['Untuk mengatur tinggi baris kita memilih ...','Row Height',['Column Width','Save As']],
+['Menggabungkan sel dan menengahkan isinya memakai ...','Merge & Center',['Fill Color','Bold']],['Garis hanya pada tepi luar sel dibuat dengan ...','Outside Borders',['All Borders','No Border']],
+['Untuk mengubah warna latar sel kita memakai ...','Fill Color',['Font Color','Italic']],['Angka 0,5 dengan format Percentage tampil ...','50%',['5%','500%']],['Format yang tepat untuk data tanggal adalah ...','Date',['Currency','Percentage']]];
+function game(){app.innerHTML=`<div class="kartu tengah"><h2>🎮 Game Kumpul Bintang</h2><p>Jawab 10 tantangan. Jawaban benar mendapat ⭐.</p><button class="utama" onclick="g={s:kocok(BANK).slice(0,10).map(q=>({t:q[0],k:q[1],o:kocok([q[1],...q[2]])})),i:0,b:0,p:null};gambarGame()">Mulai Main ▶</button></div>`;}
+function gambarGame(){
+ if(g.i>=10){app.innerHTML=`<div class="kartu tengah"><h2>${g.b>=8?'🏆 Luar biasa!':g.b>=5?'👏 Bagus!':'💪 Ayo berlatih lagi!'}</h2><div class="skor">${g.b}/10</div><p style="font-size:30px">${'⭐'.repeat(g.b)}</p><button class="utama" onclick="buka('game')">Main lagi</button></div>`;return;}
+ const q=g.s[g.i];
+ app.innerHTML=`<div class="kartu tengah"><p>Tantangan ${g.i+1} dari 10 • ⭐ ${g.b}</p><div class="progres"><div style="width:${g.i*10}%"></div></div><h2 style="margin-top:16px">${q.t}</h2>
+ <div class="opsi">${q.o.map((o,n)=>`<button class="${g.p===null?'':o===q.k?'ok':g.p===n?'no':''}" ${g.p===null?'':'disabled'} onclick="jawabGame(${n})">${o}</button>`).join('')}</div><div class="umpan" id="ug"></div>
+ ${g.p===null?'':'<button class="utama" onclick="g.i++;g.p=null;gambarGame()">Lanjut ▶</button>'}</div>`;
+}
+function jawabGame(n){const q=g.s[g.i],ok=q.o[n]===q.k;if(ok)g.b++;g.p=n;gambarGame();umpan($('#ug'),ok,ok?'Benar! Kamu dapat ⭐':`Jawaban yang benar: ${q.k}`);}
+
+
+/* ---------- Soal ASAS ---------- */
+const PG=[
+['Microsoft Excel digunakan untuk ....',['menulis paragraf surat','mengolah data angka dalam tabel','memutar video','menggambar poster'],1,'Excel adalah program spreadsheet untuk mengolah data angka dalam tabel.'],
+['Tab di bagian bawah untuk berpindah antar worksheet disebut ....',['Name Box','Formula Bar','Ribbon','Sheet Tab'],3,'Sheet Tab ada di bagian bawah: Sheet1, Sheet2, dan seterusnya.'],
+['Formula Bar berfungsi untuk ....',['menampilkan isi atau rumus sel aktif','berpindah worksheet','menutup program','mencetak file'],0,'Formula Bar menampilkan isi atau rumus sel aktif.'],
+['Hubungan antara workbook dan worksheet adalah ....',['satu worksheet berisi banyak workbook','workbook dan worksheet tidak berhubungan','satu workbook dapat berisi banyak worksheet','workbook sama dengan sel'],2,'Satu file (workbook) dapat berisi banyak lembar kerja (worksheet).'],
+['Sel D10 terletak pada ....',['baris D dan kolom 10','kolom D dan baris 10','baris D dan baris 10','kolom D dan kolom 10'],1,'Huruf menunjukkan kolom, angka menunjukkan baris.'],
+['Range B2:D4 berarti ....',['hanya sel B2','hanya sel D4','sel B2 dan sel D4 saja','kumpulan sel dari B2 sampai D4'],3,'Range adalah kumpulan sel yang dipilih sekaligus.'],
+['Cara yang tidak dapat digunakan untuk mengubah isi sel adalah ....',['klik dua kali pada sel','menekan tombol F2','mengetik di Name Box','mengubah di Formula Bar'],2,'Name Box hanya menunjukkan atau berpindah ke alamat sel, bukan mengubah isinya.'],
+['Jika sel dipilih lalu ditekan tombol Delete, maka ....',['isi sel menjadi kosong, selnya tetap ada','selnya hilang','file tertutup','semua sel hilang'],0,'Delete hanya mengosongkan isi sel.'],
+['Perintah untuk menyimpan file dengan nama baru adalah ....',['Open','Save As','Close','Print'],1,'Save As menyimpan salinan dengan nama, format, atau lokasi baru.'],
+['Nama file yang jelas dan baik adalah ....',['aaa','Tugas/Excel:5','Tugas*Excel?','Tugas Excel Minggu 5 - Budi'],3,'Nama file harus jelas dan tidak memakai simbol / \\ : * ? " < > |.'],
+['Cara mengatur lebar kolom otomatis (AutoFit) adalah ....',['menekan tombol Delete','mengetik di Formula Bar','klik dua kali pada batas kolom','menutup program Excel'],2,'Klik dua kali batas kolom, maka lebar menyesuaikan isi terpanjang.'],
+['Untuk mengatur tinggi baris, klik kanan nomor baris lalu pilih ....',['Column Width','Row Height','Save As','Open'],1,'Row Height dipakai untuk mengatur tinggi baris.'],
+['Format teks hanya mengubah ....',['tampilan tulisan, bukan isi data','isi data','nama file','jumlah sel'],0,'Format hanya mengubah tampilan, isi datanya tetap.'],
+['Tombol yang dipakai untuk membuat huruf menjadi tebal adalah ....',['I','U','A','B'],3,'B = Bold (tebal), I = Italic (miring), U = Underline (garis bawah).'],
+['Fungsi Merge & Center adalah ....',['menghapus sel','menyimpan file','menggabungkan sel dan menengahkan isinya','mewarnai tulisan'],2,'Merge & Center biasa dipakai untuk judul tabel.'],
+['Pilihan Border yang memberi garis hanya pada tepi luar sel adalah ....',['All Borders','Outside Borders','No Border','Bottom Border'],1,'Outside Borders memberi garis hanya di tepi luar sel yang diblok.'],
+['Untuk mengubah warna tulisan, kita memakai ....',['Fill Color','Font Color','Merge & Center','Border'],1,'Font Color mengubah warna tulisan, Fill Color mengubah warna latar sel.'],
+['Agar tabel rapi dan mudah dibaca, sebaiknya memakai warna ....',['sebanyak mungkin','yang sama dengan tulisan','gelap semua','secukupnya, maksimal 2-3 warna'],3,'Pakailah warna secukupnya, maksimal 2-3 warna.'],
+['Angka 0,5 jika diberi format Percentage akan tampil ....',['5%','50%','0,5 %','500%'],1,'0,5 menjadi 50%.'],
+['Angka 15000 jika diberi format Currency (Rp) akan tampil ....',['15%','15/00','Rp15.000','15 Rp'],2,'Format Currency menampilkan Rp15.000.']
+];
+const ISIAN=[
+['Kotak di sebelah kiri Formula Bar yang menunjukkan alamat sel aktif disebut ....',/^name ?box$/,'Jawaban: Name Box.'],
+['Alamat sel pada perpotongan kolom C dan baris 5 adalah ....',/^c ?5$/,'Jawaban: C5.'],
+['Cara mengatur lebar kolom otomatis dengan klik dua kali pada batas kolom disebut ....',/^auto ?fit$/,'Jawaban: AutoFit.'],
+['Tombol perataan teks yang membuat tulisan berada di tengah sel adalah Align ....',/^(align )?(center|centre)$/,'Jawaban: Center.'],
+['Format yang tepat untuk data tanggal pada tabel adalah ....',/^(format )?date$/,'Jawaban: Date.']
+];
+const BAB=[['Bab 1: Mengenal Microsoft Excel',[0,1,2,3,20],'excel'],['Bab 2: Baris, Kolom, Sel, dan Alamat Sel',[4,5,21],'sel'],['Bab 3: Memasukkan, Mengubah, dan Menghapus Data',[6,7],'data'],['Bab 4: Menyimpan dan Membuka File',[8,9],'simpan'],['Bab 5: Lebar Kolom dan Tinggi Baris',[10,11,22],'ukuran'],['Bab 6: Format Teks',[12,13],'format'],['Bab 7: Perataan Teks dan Merge & Center',[14,23],'format'],['Bab 8: Border dan Warna Sel',[15,16,17],'format'],['Bab 9: Format Angka, Tanggal, dan Persen',[18,19,24],'format']];
+const TOTAL=PG.length+ISIAN.length;
+let u=null; // sesi soal tetap tersimpan saat pindah menu
+
+function soal(){
+  if(u) return u.selesai?hasil():gambarSoal();
+  app.innerHTML=`<div class="kartu"><h2>📝 Soal ASAS 1 TIK Kelas 5</h2>
+  <p>20 pilihan ganda dan 5 isian singkat.</p>
+  <div class="baris"><label>Nama: <input id="nama" maxlength="60"></label><label>Kelas: <input id="kelas" maxlength="10" style="width:90px"></label></div>
+  <p class="salah-t" id="uMulai"></p>
+  <div class="grid"><button class="menu" onclick="mulaiSoal('latihan')"><span>🌱</span>Mode Latihan<small>Langsung tahu benar atau salah, disertai pembahasan</small></button>
+  <button class="menu" onclick="mulaiSoal('ujian')"><span>🏁</span>Mode Ujian<small>Nilai dan pembahasan muncul setelah selesai</small></button></div></div>`;
+}
+function mulaiSoal(mode){
+  const nama=$('#nama').value.trim();
+  if(!nama){ $('#uMulai').textContent='Tulis namamu dahulu, ya.'; return; }
+  u={mode,nama,kelas:$('#kelas').value.trim(),i:0,j:Array(TOTAL).fill(null),kunci:Array(TOTAL).fill(false),selesai:false,koreksi:{}};
+  gambarSoal();
+}
+const terisi = x => x!==null && String(x).trim()!=='';
+const rapi = v => String(v).toLowerCase().replace(/[^a-z0-9]/g,' ').replace(/\s+/g,' ').trim();
+const otomatis = i => terisi(u.j[i]) && (i<20 ? u.j[i]===PG[i][2] : ISIAN[i-20][1].test(rapi(u.j[i])));
+const betul = i => i in u.koreksi ? u.koreksi[i] : otomatis(i);
+function koreksi(i){ u.koreksi[i]=!betul(i); const y=window.scrollY; hasil(); window.scrollTo(0,y); }
+function gambarSoal(konfirmasi){
+  const i=u.i, pg=i<20, q=pg?PG[i]:ISIAN[i-20], lat=u.mode==='latihan', kunci=u.kunci[i];
+  const jumlah=u.j.filter(terisi).length;
+  let isi;
+  if(pg){
+    isi=`<div class="opsi">${q[1].map((o,n)=>{let c=u.j[i]===n?'pilih':''; if(kunci) c=n===q[2]?'ok':u.j[i]===n?'no':'';
+      return `<button class="${c}" ${kunci?'disabled':''} onclick="pilih(${n})">${'abcd'[n]}. ${aman(o)}</button>`}).join('')}</div>`;
+  } else {
+    isi=`<div class="baris"><input type="text" id="isian" style="width:100%;max-width:480px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Jawaban isian" value="${aman(u.j[i]??'')}" ${kunci?'readonly':''} oninput="u.j[${i}]=this.value;tandai()">
+    ${lat&&!kunci?'<button class="utama" onclick="periksaIsian()">Periksa</button>':''}</div>`;
+  }
+  app.innerHTML=`<div class="kartu"><div class="baris" style="justify-content:space-between"><b>${aman(u.nama)} • ${lat?'Latihan':'Ujian'}</b><span id="hit">Terjawab ${jumlah}/${TOTAL}</span></div>
+  <div class="progres"><div id="bar" style="width:${jumlah/TOTAL*100}%"></div></div>
+  <h3 style="margin-top:14px">${pg?'A. Pilihan Ganda':'B. Isian Singkat'} — Nomor ${pg?i+1:i-19}</h3><div>${q[0]}</div>${isi}
+  ${kunci?`<div class="info"><b class="${betul(i)?'benar-t':'salah-t'}">${betul(i)?'✅ Benar!':'❌ Belum tepat.'}</b> ${aman(q[pg?3:2])}</div>`:''}
+  <div class="baris" style="justify-content:space-between"><button ${i===0?'disabled':''} onclick="u.i--;gambarSoal()">◀ Sebelumnya</button>
+  ${i<TOTAL-1?'<button class="utama" onclick="u.i++;gambarSoal()">Berikutnya ▶</button>':''}</div></div>
+  <div class="kartu"><div class="nomor">${u.j.map((v,n)=>`<button id="no${n}" class="${n===i?'sekarang':terisi(v)?'isi-j':''}" onclick="u.i=${n};gambarSoal()">${n<20?n+1:'B'+(n-19)}</button>`).join('')}</div>
+  <div class="baris tengah">${konfirmasi?`<div class="info">Masih ada <b>${TOTAL-jumlah}</b> soal belum dijawab. Tetap selesai?<div class="baris tengah"><button onclick="gambarSoal()">Kembali mengerjakan</button><button class="utama" onclick="akhiri()">Ya, selesai</button></div></div>`
+  :'<button class="utama" onclick="cobaSelesai()">✔ Selesai & Lihat Nilai</button>'}</div></div>`;
+}
+function tandai(){
+  const n=u.j.filter(terisi).length; $('#hit').textContent=`Terjawab ${n}/${TOTAL}`; $('#bar').style.width=n/TOTAL*100+'%';
+}
+function pilih(n){
+  u.j[u.i]=n; if(u.mode==='latihan'){ u.kunci[u.i]=true; bunyi(betul(u.i)); } gambarSoal();
+}
+function periksaIsian(){
+  if(!terisi(u.j[u.i])) return; u.kunci[u.i]=true; bunyi(betul(u.i)); gambarSoal();
+}
+function cobaSelesai(){
+  if(u.j.every(terisi)) akhiri(); else { gambarSoal(true); window.scrollTo(0,document.body.scrollHeight); }
+}
+function akhiri(){ u.selesai=true; u.waktu=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}); hasil(); window.scrollTo(0,0); }
+function hasil(){
+  const semua=[...Array(TOTAL).keys()], b=semua.filter(betul).length, nilai=Math.round(b/TOTAL*100);
+  const tampil=(i,v)=>!terisi(v)?'(kosong)':i<20?`${'abcd'[v]}. ${aman(PG[i][1][v])}`:aman(v);
+  app.innerHTML=`<div class="kartu tengah"><h2>Hasil ${u.mode==='latihan'?'Latihan':'Ujian'}</h2><p><b>${aman(u.nama)}</b>${u.kelas?' • Kelas '+aman(u.kelas):''} • ${u.waktu}</p>
+  <div class="skor">${nilai}</div><p>Benar ${b} dari ${TOTAL} soal</p><p>${nilai>=85?'🏆 Luar biasa!':nilai>=70?'👏 Bagus, terus tingkatkan!':'💪 Tetap semangat, pelajari lagi materinya.'}</p></div>
+  <div class="kartu"><h3>📊 Capaian per Materi</h3><div class="tabel-wadah"><table class="hasil"><tr><th>Materi</th><th>Benar</th><th class="tanpa-cetak">Belajar lagi</th></tr>
+  ${BAB.map(x=>`<tr><td>${x[0]}</td><td>${x[1].filter(betul).length} / ${x[1].length}</td><td class="tanpa-cetak"><button onclick="buka('${x[2]}')">Buka materi</button></td></tr>`).join('')}</table></div></div>
+  <div class="kartu"><h3>🔍 Pembahasan</h3><div class="tabel-wadah"><table class="hasil"><tr><th>No</th><th>Jawabanmu</th><th>Pembahasan</th></tr>
+  ${semua.map(i=>`<tr><td>${i<20?i+1:'B'+(i-19)}</td><td class="${betul(i)?'benar-t':'salah-t'}">${betul(i)?'✅':'❌'} ${tampil(i,u.j[i])}${i>=20&&terisi(u.j[i])?`<br><button class="tanpa-cetak" onclick="koreksi(${i})">Guru: jadikan ${betul(i)?'salah':'benar'}</button>`:''}${i in u.koreksi?' <small>(dikoreksi guru)</small>':''}</td><td>${aman(i<20?PG[i][3]:ISIAN[i-20][2])}</td></tr>`).join('')}</table></div>
+  <div class="baris tengah tanpa-cetak"><button onclick="window.print()">🖨️ Cetak / Simpan PDF</button><button class="utama" onclick="u=null;soal()">Ulangi / siswa berikutnya</button></div></div>`;
+}
+
+const RENDER={beranda,excel,sel,data,simpan,ukuran,format,game,soal};
+buka('beranda');
+</script>
+</body>
+</html>
